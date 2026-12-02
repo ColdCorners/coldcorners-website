@@ -4,7 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Brand from '../components/Brand.astro';
 import PageLinks from '../components/PageLinks.astro';
 import ScreenshotGallery from '../components/ScreenshotGallery.astro';
-import { appIconUrl, authorLink, footerLinks, helpLinks, siteName } from '../site.mjs';
+import { appIconUrl, appStoreUrl, authorLink, footerLinks, helpLinks, siteName } from '../site.mjs';
 import { screenshots } from '../screenshots';
 
 const navigation = [{ href: '#screenshots', label: 'Screenshots' }, ...helpLinks];
@@ -18,6 +18,7 @@ const app = {
   operatingSystem: 'macOS',
   applicationCategory: 'UtilitiesApplication',
   url: new URL('/', Astro.site).href,
+  downloadUrl: appStoreUrl,
   image: new URL(appIconUrl, Astro.site).href,
   description,
   screenshot: screenshots.map(({ id }) => new URL(`/screenshots/${id}.webp`, Astro.site).href),
@@ -51,10 +52,10 @@ const app = {
             <h1 id="hero-title">Cool down your Mac's <span>Hot Corners.</span></h1>
             <p>Choose which Hot Corners respond on each display, whether they show the desktop, start the screen saver, or open Mission Control. Pause them all on a timer when you present.</p>
             <div class="hero-actions">
-              <a class="primary-link" href="#screenshots">Explore screenshots</a>
+              <a class="primary-link" href={appStoreUrl}>Download on the Mac App Store</a>
               <a class="text-link" href="/faq/#setup">Read the setup guide</a>
             </div>
-            <p class="availability">Coming soon to the Mac App Store.</p>
+            <p class="docklock-note">Corner Lock is coming to DockLock Plus v2.3.0 and DockLock Lite v1.7.0. From those versions onward, Plus owners and Lite subscribers can lock Hot Corners without a separate app.</p>
           </div>
           <a class="hero-image" href={heroLarge} aria-label="Open the full-size ColdCorners display map screenshot">
             <img src={heroSmall} srcset={`${heroSmall} 800w, ${heroLarge} 1440w`} sizes="(max-width: 49rem) 94vw, (max-width: 80rem) 55vw, 44rem" width="1440" height="1114" fetchpriority="high" alt="ColdCorners Settings with the top left Hot Corner allowed on the MacBook Pro and no corners allowed on the Studio Display." />

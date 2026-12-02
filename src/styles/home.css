@@ -53,7 +53,8 @@
   min-height: 2.8rem;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 1.05rem;
+  padding: 0.6rem min(4vw, 1.05rem);
+  text-align: center;
   border-radius: 0.65rem;
   border: 1px solid #ffc296;
   background: var(--hero-accent);
@@ -62,7 +63,7 @@
 }
 .primary-link:hover { color: #201911; background: #ffc79e; }
 .text-link { text-decoration-thickness: 1px; }
-.hero-copy .availability { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); }
+.hero-copy .docklock-note { max-width: 54ch; margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); }
 .hero-image, .gallery-image { display: block; }
 .hero-image {
   overflow: hidden;
