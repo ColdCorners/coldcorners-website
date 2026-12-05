@@ -27,12 +27,13 @@
   padding-block: var(--section-space);
 }
 .hero-copy h1 {
+  overflow-wrap: anywhere;
   max-width: 12ch;
   font-size: clamp(3.2rem, 5.5vw, 5rem);
   letter-spacing: -0.055em;
   line-height: 1.01;
 }
-.hero-copy h1 span { color: var(--hero-accent); white-space: nowrap; }
+.hero-copy h1 span { color: var(--hero-accent); }
 .hero-copy > p {
   max-width: 39ch;
   margin-top: 1.1rem;
@@ -108,7 +109,7 @@
   background: #172029;
 }
 .gallery-label img { flex: 0 0 auto; width: 4.1rem; height: auto; border-radius: 0.28rem; }
-.gallery-label strong, .gallery-label small { display: block; }
+.gallery-label strong, .gallery-label small { display: block; overflow-wrap: anywhere; }
 .gallery-label strong { line-height: 1.3; }
 .gallery-label small { font-size: 0.875rem; line-height: 1.35; margin-top: 0.15rem; color: var(--muted); }
 .gallery-label:hover { background: #202a33; }
@@ -170,3 +171,5 @@
   .gallery-label strong { font-size: 0.9375rem; }
   .hero-actions { gap: 0.8rem; }
 }
+
+:lang(ja) .hero-copy h1, :lang(zh) .hero-copy h1, :lang(ko) .hero-copy h1 { letter-spacing: -0.025em; line-height: 1.12; }

@@ -1,0 +1,114 @@
+---
+import '../styles/home.css';
+import BaseHead from '../components/BaseHead.astro';
+import Brand from '../components/Brand.astro';
+import PageLinks from '../components/PageLinks.astro';
+import ScreenshotGallery from '../components/ScreenshotGallery.astro';
+import { appIconUrl, appStoreUrl, authorUrl, siteName } from '../site.mjs';
+import { screenshotsFor } from '../screenshots';
+import LanguagePicker from '../components/LanguagePicker.astro';
+import RichText from '../components/RichText.astro';
+import { messages } from '../i18n/messages';
+import { navigation } from '../i18n/links';
+import { languageFor, pagePath, type Locale } from '../i18n/routing';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { ui, home: t, gallery } = messages[locale];
+const { help, footer } = navigation(locale);
+const screenshots = screenshotsFor(gallery);
+
+const headerLinks = [{ href: '#screenshots', label: t.screenshots }, ...help];
+const heroSmall = '/screenshots/hero-map-800.webp?v=2';
+const heroLarge = '/screenshots/hero-map-1440.webp?v=2';
+const description = t.description;
+const app = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: siteName,
+  operatingSystem: 'macOS',
+  applicationCategory: 'UtilitiesApplication',
+  url: new URL(pagePath(locale), Astro.site).href,
+  inLanguage: languageFor(locale).html,
+  downloadUrl: appStoreUrl,
+  image: new URL(appIconUrl, Astro.site).href,
+  description,
+  screenshot: screenshots.map(({ id }) => new URL(`/screenshots/${id}.webp`, Astro.site).href),
+};
+---
+
+<!doctype html>
+<html lang={languageFor(locale).html}>
+  <head>
+    <BaseHead locale={locale} page="home"
+      title={t.title}
+      description={description}
+      shareImage={{
+        path: '/screenshots/coldcorners-social.jpg?v=snowflake',
+        alt: t.socialAlt,
+        width: 1200, height: 630, type: 'image/jpeg',
+      }}
+    />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(app).replace(/</g, '\\u003c')} />
+  </head>
+  <body class="home">
+    <a class="skip-link" href="#content">{ui.skip}</a>
+    <div class="site-frame">
+      <header class="home-header">
+        <Brand locale={locale} />
+        <div class="header-tools">
+          <PageLinks label={ui.nav} links={headerLinks} />
+          <LanguagePicker locale={locale} page="home" />
+        </div>
+      </header>
+      <main id="content">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <h1 id="hero-title"><RichText text={t.heading} locale={locale} accent /></h1>
+            <p>{t.lead}</p>
+            <div class="hero-actions">
+              <a class="primary-link" href={appStoreUrl}>{t.download}</a>
+              <a class="text-link" href={pagePath(locale, 'faq') + '#setup'}>{t.guide}</a>
+            </div>
+            <p class="docklock-note">{t.docklock}</p>
+          </div>
+          <a class="hero-image" href={heroLarge} aria-label={t.openMap}>
+            <img src={heroSmall} srcset={`${heroSmall} 800w, ${heroLarge} 1440w`} sizes="(max-width: 49rem) 94vw, (max-width: 80rem) 55vw, 44rem" width="1440" height="1114" fetchpriority="high" alt={t.mapAlt} />
+          </a>
+        </section>
+        <ScreenshotGallery locale={locale} />
+
+        <section class="getting-started product-section" aria-labelledby="setup-title">
+          <div>
+            <h2 id="setup-title">{t.setupTitle}</h2>
+            <p>{t.setupLead}</p>
+            <a class="text-link" href={pagePath(locale, 'faq')}>{t.browse}</a>
+          </div>
+          <ol class="steps">
+            <li><RichText text={t.grant} locale={locale} /></li>
+            <li><RichText text={t.assign} locale={locale} /></li>
+            <li><RichText text={t.choose} locale={locale} /></li>
+          </ol>
+        </section>
+        <section class="menu-status" id="menu-status" aria-labelledby="menu-status-title">
+          <h2 id="menu-status-title">{t.menuTitle}</h2>
+          <div>
+            <p class="status-line"><img src="/icons/coldcorners-enabled.svg" width="24" height="24" alt={t.enabledAlt} />{t.enabled}</p>
+            <p class="status-line"><img src="/icons/coldcorners-disabled.svg" width="24" height="24" alt={t.disabledAlt} />{t.disabled}</p>
+          </div>
+        </section>
+        <section class="development product-section" id="development" aria-labelledby="development-title">
+          <h2 id="development-title">{t.development}</h2>
+          <div>
+            <p><RichText text={t.engine} locale={locale} /></p>
+            <p><RichText text={t.ai} locale={locale} /></p>
+          </div>
+        </section>
+      </main>
+      <footer class="home-footer">
+        <p><a href={authorUrl} rel="author">{ui.author}</a></p>
+        <PageLinks label={ui.footer} links={[...help, ...footer]} />
+      </footer>
+    </div>
+  </body>
+</html>

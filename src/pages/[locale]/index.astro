@@ -1,0 +1,6 @@
+---
+import Home from '../../views/Home.astro';
+import { translatedHomePaths } from '../../i18n/routing';
+export const getStaticPaths = translatedHomePaths;
+---
+<Home locale={Astro.props.locale} />

@@ -1,0 +1,19 @@
+---
+import { supportEmail } from '../site.mjs';
+import { textLinks } from '../i18n/links';
+import type { Locale } from '../i18n/routing';
+interface Props { text: string; locale: Locale; accent?: boolean }
+const { text, locale, accent = false } = Astro.props;
+const links = textLinks(locale);
+// The catalogs use inline emphasis, named links, and a shared support address.
+const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\w+\)|\{email\})/g);
+---
+{parts.map(part => {
+  if (part === '{email}') return <a href={`mailto:${supportEmail}`}>{supportEmail}</a>;
+  if (part.startsWith('**')) return accent ? <span>{part.slice(2, -2)}</span> : <strong>{part.slice(2, -2)}</strong>;
+  const link = /^\[([^\]]+)\]\((\w+)\)$/.exec(part);
+  if (!link) return part;
+  const href = links[link[2]];
+  if (!href) throw new Error(`Unknown link in ${locale} catalog: ${link[2]}`);
+  return <a href={href}>{link[1]}</a>;
+})}

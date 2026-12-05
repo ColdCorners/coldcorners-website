@@ -1,0 +1,13 @@
+---
+import Document from '../layouts/Document.astro';
+import RichText from '../components/RichText.astro';
+import { messages } from '../i18n/messages';
+import type { Locale } from '../i18n/routing';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { missing: t } = messages[locale];
+---
+
+<Document locale={locale} page="404" title={t.title} description={t.description} noindex>
+  <p><RichText text={t.body} locale={locale} /></p>
+</Document>

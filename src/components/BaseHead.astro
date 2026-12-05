@@ -1,18 +1,22 @@
 ---
 import '../styles/global.css';
 import { appIconUrl, siteName } from '../site.mjs';
+import { languages, languageFor, pagePath, type Locale, type Page } from '../i18n/routing';
+import { messages } from '../i18n/messages';
 
 interface Props {
+  locale: Locale;
+  page: Page;
   title: string;
   description: string;
   noindex?: boolean;
   shareImage?: { path: string; alt: string; width: number; height: number; type: string };
 }
 
-const { title, description, noindex = false, shareImage } = Astro.props;
-const image = shareImage ?? { path: appIconUrl, alt: 'ColdCorners app icon with a white snowflake and four corner marks on blue.', width: 256, height: 256, type: 'image/png' };
+const { locale, page, title, description, noindex = false, shareImage } = Astro.props;
+const image = shareImage ?? { path: appIconUrl, alt: messages[locale].ui.appIconAlt, width: 256, height: 256, type: 'image/png' };
 const imageUrl = new URL(image.path, Astro.site);
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonical = new URL(pagePath(locale, page), Astro.site);
 ---
 
 <meta charset="utf-8" />
@@ -21,11 +25,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex" />}
-<link rel="canonical" href={canonical} />
+{!noindex && <Fragment>
+  <link rel="canonical" href={canonical} />
+  {languages.map(language => <link rel="alternate" hreflang={language.tag} href={new URL(pagePath(language.code, page), Astro.site)} />)}
+  <link rel="alternate" hreflang="x-default" href={new URL(pagePath('en', page), Astro.site)} />
+</Fragment>}
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=snowflake" />
 <link rel="apple-touch-icon" href={appIconUrl} />
 <meta property="og:type" content="website" />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={languageFor(locale).og} />
 <meta property="og:site_name" content={siteName} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

@@ -1,0 +1,112 @@
+---
+import Document from '../../layouts/Document.astro';
+import RichText from '../../components/RichText.astro';
+import { messages } from '../../i18n/messages';
+import { allLocalePaths } from '../../i18n/routing';
+export const getStaticPaths = allLocalePaths;
+const { locale } = Astro.props;
+const { actions, faq: t } = messages[locale];
+---
+
+<Document locale={locale} page="faq" title={t.title} description={t.description}>
+  <section id="setup">
+    <h2>{t.getting}</h2>
+    <details open>
+      <summary>{t.firstQ}</summary>
+      <ol>
+        <li><RichText text={t.first1} locale={locale} /></li>
+        <li><RichText text={t.first2} locale={locale} /></li>
+        <li><RichText text={t.first3} locale={locale} /></li>
+      </ol>
+      <p>{t.firstEnd}</p>
+    </details>
+    <details id="hot-corner-actions">
+      <summary>{t.actionsQ}</summary>
+      <p><RichText text={t.actionsIntro} locale={locale} /></p>
+      <ul>
+        <li>{actions.mission}</li>
+        <li>{actions.windows}</li>
+        <li>{actions.desktop}</li>
+        <li>{actions.notification}</li>
+        <li>{actions.apps}</li>
+        <li>{actions.note}</li>
+        <li>{actions.start}</li>
+        <li>{actions.disable}</li>
+        <li>{actions.sleep}</li>
+        <li>{actions.lock}</li>
+        <li><code>-</code> {actions.none}</li>
+      </ul>
+      <p>{t.modifier}</p>
+    </details>
+    <details id="third-party-hot-corners">
+      <summary>{t.thirdQ}</summary>
+      <p>{t.thirdTest}</p>
+      <p><RichText text={t.thirdHelp} locale={locale} /></p>
+    </details>
+    <details>
+      <summary>{t.mapQ}</summary>
+      <p><RichText text={t.mapModes} locale={locale} /></p>
+      <p>{t.mapClick}</p>
+      <figure>
+        <img src="/corner-map.webp" width="1420" height="1072" loading="lazy" decoding="async" alt={t.mapAlt} />
+        <figcaption>{t.mapCaption}</figcaption>
+      </figure>
+    </details>
+    <details>
+      <summary>{t.displaysQ}</summary>
+      <p>{t.displays}</p>
+    </details>
+    <details>
+      <summary>{t.unplugQ}</summary>
+      <p>{t.unplug}</p>
+    </details>
+  </section>
+
+  <section id="timer">
+    <h2>{t.timers}</h2>
+    <details>
+      <summary>{t.timerQ}</summary>
+      <p><RichText text={t.timer} locale={locale} /></p>
+      <p><RichText text={t.restore} locale={locale} /></p>
+    </details>
+    <details id="keyboard-shortcut">
+      <summary>{t.shortQ}</summary>
+      <p><RichText text={t.shortRecord} locale={locale} /></p>
+      <p><RichText text={t.shortClear} locale={locale} /></p>
+      <figure>
+        <img src="/screenshots/shortcut-settings.webp" width="1420" height="1072" loading="lazy" decoding="async" alt={t.shortAlt} />
+        <figcaption>{t.shortCaption}</figcaption>
+      </figure>
+    </details>
+    <details>
+      <summary>{t.loginQ}</summary>
+      <p><RichText text={t.login} locale={locale} /></p>
+    </details>
+    <details>
+      <summary>{t.reopenQ}</summary>
+      <p>{t.reopen}</p>
+    </details>
+    <details>
+      <summary>{t.iconsQ}</summary>
+      <p><RichText text={t.icons} locale={locale} /></p>
+    </details>
+  </section>
+
+  <section id="permissions">
+    <h2>{t.permissions}</h2>
+    <details>
+      <summary>{t.whyQ}</summary>
+      <p>{t.why}</p>
+      <p><RichText text={t.whySystem} locale={locale} /></p>
+    </details>
+    <details>
+      <summary>{t.missingQ}</summary>
+      <p><RichText text={t.missing} locale={locale} /></p>
+    </details>
+    <details>
+      <summary>{t.unexpectedQ}</summary>
+      <p><RichText text={t.unexpected} locale={locale} /></p>
+      <p><RichText text={t.unexpectedHelp} locale={locale} /></p>
+    </details>
+  </section>
+</Document>

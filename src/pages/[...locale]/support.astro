@@ -1,0 +1,35 @@
+---
+import Document from '../../layouts/Document.astro';
+import RichText from '../../components/RichText.astro';
+import { messages } from '../../i18n/messages';
+import { allLocalePaths } from '../../i18n/routing';
+export const getStaticPaths = allLocalePaths;
+const { locale } = Astro.props;
+const { ui, support: t } = messages[locale];
+---
+
+<Document locale={locale} page="support" title={ui.support} description={t.description}>
+  <section>
+    <h2>{t.setupTitle}</h2>
+    <p><RichText text={t.setup} locale={locale} /></p>
+  </section>
+  <section>
+    <h2>{t.reportTitle}</h2>
+    <p><RichText text={t.report} locale={locale} /></p>
+    <ul>
+      <li>{t.versions}</li>
+      <li>{t.arrangement}</li>
+      <li>{t.mode}</li>
+      <li>{t.steps}</li>
+    </ul>
+    <p>{t.screenshot}</p>
+  </section>
+  <section>
+    <h2>{t.contactTitle}</h2>
+    <p><RichText text={t.contact} locale={locale} /></p>
+  </section>
+  <section>
+    <h2>{t.storeTitle}</h2>
+    <p><RichText text={t.store} locale={locale} /></p>
+  </section>
+</Document>

@@ -1,11 +1,16 @@
 ---
-import { screenshots } from '../screenshots';
+import { screenshotsFor } from '../screenshots';
+import { messages } from '../i18n/messages';
+import type { Locale } from '../i18n/routing';
+interface Props { locale: Locale }
+const { gallery } = messages[Astro.props.locale];
+const screenshots = screenshotsFor(gallery);
 ---
 
 <section class="product-section" id="screenshots" aria-labelledby="screenshots-title">
-  <h2 id="screenshots-title">Inside ColdCorners</h2>
+  <h2 id="screenshots-title">{gallery.title}</h2>
   <fieldset class="gallery">
-    <legend class="sr-only">Choose a screenshot</legend>
+    <legend class="sr-only">{gallery.choose}</legend>
     <div class="gallery-grid" style={`--scene-count: ${screenshots.length}`}>
       {screenshots.map((scene, index) => {
         const image = `/screenshots/${scene.id}`;
@@ -17,12 +22,12 @@ import { screenshots } from '../screenshots';
               <span><strong>{scene.label}</strong><small>{scene.hint}</small></span>
             </label>
             <figure class="gallery-panel" id={`preview-${scene.id}`}>
-              <a class="gallery-image" href={`${image}.webp`} aria-label={`Open the full-size ${scene.label.toLowerCase()} screenshot`}>
+              <a class="gallery-image" href={`${image}.webp`} aria-label={gallery.open.replace('{name}', scene.label)}>
                 <img src={`${image}-960.webp`} srcset={`${image}-960.webp 960w, ${image}.webp 2880w`} sizes="(max-width: 49rem) 92vw, (max-width: 80rem) 62vw, 52rem" width="2880" height="1800" loading="lazy" decoding="async" alt={scene.alt} />
               </a>
               <figcaption>
                 <p>{scene.description}</p>
-                <a class="text-link" href={`${image}.webp`} aria-label={`View ${scene.label.toLowerCase()} at full size`}>View full size</a>
+                <a class="text-link" href={`${image}.webp`} aria-label={gallery.view.replace('{name}', scene.label)}>{gallery.full}</a>
               </figcaption>
             </figure>
           </Fragment>

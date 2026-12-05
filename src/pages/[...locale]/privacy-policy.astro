@@ -1,0 +1,42 @@
+---
+import Document from '../../layouts/Document.astro';
+import RichText from '../../components/RichText.astro';
+import { messages } from '../../i18n/messages';
+import { allLocalePaths } from '../../i18n/routing';
+export const getStaticPaths = allLocalePaths;
+const { locale } = Astro.props;
+const { ui, privacy: t } = messages[locale];
+---
+
+<Document locale={locale} page="privacy-policy" title={ui.privacy} description={t.description} updated="2026-12-04">
+  <section>
+    <h2>{t.localTitle}</h2>
+    <p>{t.local}</p>
+    <p>{t.analytics}</p>
+  </section>
+  <section>
+    <h2>{t.permissionTitle}</h2>
+    <p>{t.permission}</p>
+    <p>{t.activity}</p>
+  </section>
+  <section>
+    <h2>{t.linksTitle}</h2>
+    <p>{t.links}</p>
+  </section>
+  <section>
+    <h2>{t.webTitle}</h2>
+    <p>{t.web}</p>
+    <p><RichText text={t.plausible} locale={locale} /></p>
+    <p><RichText text={t.cloudflare} locale={locale} /></p>
+  </section>
+  <section id="support">
+    <h2>{t.supportTitle}</h2>
+    <p>{t.support}</p>
+    <p><RichText text={t.github} locale={locale} /></p>
+    <p><RichText text={t.contact} locale={locale} /></p>
+  </section>
+  <section>
+    <h2>{t.storeTitle}</h2>
+    <p>{t.store}</p>
+  </section>
+</Document>

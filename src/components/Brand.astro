@@ -1,8 +1,9 @@
 ---
 import { appIconUrl, siteName } from '../site.mjs';
+import { pagePath, type Locale } from '../i18n/routing';
+interface Props { locale: Locale }
 ---
-
-<a class="brand" href="/">
+<a class="brand" href={pagePath(Astro.props.locale)}>
   <img src={appIconUrl} width="36" height="36" alt="" />
   {siteName}
 </a>

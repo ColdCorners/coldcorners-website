@@ -2,40 +2,52 @@
 import BaseHead from '../components/BaseHead.astro';
 import Brand from '../components/Brand.astro';
 import PageLinks from '../components/PageLinks.astro';
-import { authorLink, footerLinks, helpLinks, siteName } from '../site.mjs';
+import LanguagePicker from '../components/LanguagePicker.astro';
+import { authorUrl, siteName } from '../site.mjs';
+import { messages } from '../i18n/messages';
+import { navigation } from '../i18n/links';
+import { languageFor, type Locale, type Page } from '../i18n/routing';
 
 interface Props {
+  locale: Locale;
+  page: Page;
   title: string;
   description: string;
   updated?: string;
   noindex?: boolean;
 }
-const { title, description, updated, noindex } = Astro.props;
+const { locale, page, title, description, updated, noindex } = Astro.props;
+const { ui } = messages[locale];
+const { help, footer } = navigation(locale);
+const language = languageFor(locale);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={language.html}>
   <head>
-    <BaseHead title={`${title} - ${siteName}`} description={description} noindex={noindex} />
+    <BaseHead locale={locale} page={page} title={`${title} - ${siteName}`} description={description} noindex={noindex} />
   </head>
   <body class="document-page">
-    <a class="skip-link" href="#content">Skip to content</a>
+    <a class="skip-link" href="#content">{ui.skip}</a>
     <div class="site-frame">
       <header class="masthead">
-        <Brand />
-        <PageLinks label="Help" links={helpLinks} />
+        <Brand locale={locale} />
+        <div class="header-tools">
+          <PageLinks label={ui.help} links={help} />
+          <LanguagePicker locale={locale} page={page} />
+        </div>
       </header>
       <main class="document-card" id="content">
         <header class="document-title">
           <h1>{title}</h1>
           <p>{description}</p>
-          {updated && <p class="updated">Last updated <time datetime={updated}>{new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated))}</time></p>}
+          {updated && <p class="updated">{ui.updated} <time datetime={updated}>{new Intl.DateTimeFormat(language.html, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(updated))}</time></p>}
         </header>
         <slot />
       </main>
       <footer class="document-footer">
-        <a href={authorLink.href} rel="author">{authorLink.label}</a>
-        <PageLinks label="Footer navigation" links={footerLinks} />
+        <a href={authorUrl} rel="author">{ui.author}</a>
+        <PageLinks label={ui.footer} links={footer} />
       </footer>
     </div>
   </body>

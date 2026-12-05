@@ -1,0 +1,8 @@
+---
+import NotFound from '../../views/NotFound.astro';
+import { languages } from '../../i18n/routing';
+export const prerender = false;
+const locale = languages.find(language => language.code === Astro.params.locale)?.code ?? 'en';
+Astro.response.status = 404;
+---
+<NotFound locale={locale} />

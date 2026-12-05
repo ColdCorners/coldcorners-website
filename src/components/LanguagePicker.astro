@@ -1,0 +1,35 @@
+---
+import { languages, languageFor, pagePath, type Locale, type Page } from '../i18n/routing';
+import { messages } from '../i18n/messages';
+interface Props { locale: Locale; page: Page }
+const { locale, page } = Astro.props;
+const current = languageFor(locale);
+---
+<details class="language-picker">
+  <summary aria-label={`${messages[locale].ui.language} (${current.name})`}>{current.name}</summary>
+  <nav aria-label={messages[locale].ui.language}>
+    {languages.map(language => (
+      <a href={pagePath(language.code, page === '404' ? 'home' : page)} hreflang={language.tag} lang={language.html}
+        aria-current={language.code === locale ? 'true' : undefined}>{language.name}</a>
+    ))}
+  </nav>
+</details>
+<script>
+  const picker = document.querySelector<HTMLDetailsElement>('.language-picker');
+  if (picker) {
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && picker.open) {
+        picker.open = false;
+        picker.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+    });
+    const preserveSection = () => {
+      for (const link of picker.querySelectorAll<HTMLAnchorElement>('a')) link.hash = location.hash;
+    };
+    preserveSection();
+    window.addEventListener('hashchange', preserveSection);
+  }
+</script>
