@@ -40,8 +40,8 @@ import { supportEmail } from '../site.mjs';
     </details>
     <details>
       <summary>How do I read the display map?</summary>
-      <p>In <strong>Block selected corners</strong> mode, each checkmark blocks that corner. In <strong>Allow selected corners</strong> mode, only checked corners can activate. Click the center of a display to select or clear all its exposed corners at once.</p>
-      <p>The map follows your arrangement in macOS. A corner that opens directly onto an adjacent display can disappear from the map because the pointer can travel through it.</p>
+      <p>In <strong>Block selected corners</strong> mode, each checkmark blocks that corner. In <strong>Allow selected corners</strong> mode, only checked corners can activate.</p>
+      <p>The map shows the available corners in your current display arrangement. Click the center of a display to select or clear all of its corners at once.</p>
       <figure>
         <img src="/corner-map.webp" width="1420" height="1072" loading="lazy" decoding="async" alt="ColdCorners in Allow selected corners mode, with only the top left Hot Corner of the MacBook Pro checked." />
         <figcaption>Only the top left corner of the MacBook Pro can trigger its assigned macOS action in this setup.</figcaption>
@@ -83,7 +83,7 @@ import { supportEmail } from '../site.mjs';
     </details>
     <details>
       <summary>What do the two menu bar icons mean?</summary>
-      <p>A snowflake inside the four corner marks means ColdCorners is ready to apply your rules. Four empty corner marks mean filtering is off or unavailable. Check whether ColdCorners is enabled and the system permission is granted. <a href="/#menu-status">See both menu bar icons</a>.</p>
+      <p>A snowflake inside the four corner marks means ColdCorners is ready to apply your rules. Four empty corner marks mean corner blocking is off. Check whether ColdCorners is enabled and the system permission is granted. <a href="/#menu-status">See both menu bar icons</a>.</p>
     </details>
   </section>
 
@@ -91,8 +91,8 @@ import { supportEmail } from '../site.mjs';
     <h2>Permissions and troubleshooting</h2>
     <details>
       <summary>Why does ColdCorners need Device Control or Accessibility?</summary>
-      <p>A Hot Corner can trigger while any app is in front. ColdCorners uses this permission to filter pointer movement and dragging in the small area at each blocked corner, before macOS activates the assigned action.</p>
-      <p>The permission is called <strong>Device Control and Data Access</strong> on macOS 27 and later and <strong>Accessibility</strong> on earlier versions. You can revoke it in your Mac's privacy settings. <a href="/privacy-policy/">Read the Privacy Policy</a>.</p>
+      <p>ColdCorners needs your permission to keep the Hot Corners you block from activating while you use other apps. Your other corners keep their usual actions.</p>
+      <p>Depending on your macOS version, the permission appears as <strong>Device Control and Data Access</strong> or <strong>Accessibility</strong> in System Settings. You can revoke it there at any time. <a href="/privacy-policy/">Read the Privacy Policy</a>.</p>
     </details>
     <details>
       <summary>What if ColdCorners is missing from the permission list?</summary>

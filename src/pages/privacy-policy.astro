@@ -3,17 +3,16 @@ import Document from '../layouts/Document.astro';
 import { supportEmail } from '../site.mjs';
 ---
 
-<Document title="Privacy Policy" description="Learn which ColdCorners settings stay on your Mac, how pointer filtering works, and how coldcorners.app handles website analytics and support requests." updated="2026-11-21">
+<Document title="Privacy Policy" description="Learn what ColdCorners stores on your Mac, why it asks for permission, and how your information is used when you visit the website or contact support." updated="2026-12-04">
   <section>
     <h2>What stays on your Mac</h2>
-    <p>ColdCorners works locally without an account. It saves your display identifiers and combinations, corner selections, blocking mode, timer deadline, and interface preferences on your Mac. This lets it recognize your desk setup when you reconnect a display.</p>
-    <p>If you set a keyboard shortcut, the recorder reads your key combination while it has focus in Settings. It saves only the chosen key and modifiers on your Mac. Afterward, macOS notifies ColdCorners when you press that shortcut.</p>
-    <p>The app has no advertising or analytics SDKs. It does not send your display setup, settings, or input activity to the developer.</p>
+    <p>ColdCorners works locally without an account. Your display setups and preferences stay on your Mac. These include the corners you select, your timer settings, and any keyboard shortcut you choose.</p>
+    <p>The app has no advertising or usage analytics. It does not send your display information, preferences, or input activity to the developer.</p>
   </section>
   <section>
     <h2>Why the app asks for permission</h2>
-    <p>ColdCorners uses the macOS permission called Device Control and Data Access on macOS 27 and later, or Accessibility on earlier versions. While blocking is active, it checks mouse movement and dragging so it can suppress movement within the 3 by 3 point area at a blocked, exposed corner.</p>
-    <p>Pointer positions are used in memory and discarded. ColdCorners does not log what you type or click, read other apps' contents, or capture your screen. You can turn off blocking in the app or revoke access in your Mac's privacy settings.</p>
+    <p>ColdCorners asks for permission so the Hot Corners you block stay inactive while you use other apps. You can turn off blocking in ColdCorners or revoke access in System Settings.</p>
+    <p>ColdCorners does not keep a record of where you move the pointer or what you type or click. It does not read the contents of other apps or capture your screen.</p>
   </section>
   <section>
     <h2>Links opened by the app</h2>
