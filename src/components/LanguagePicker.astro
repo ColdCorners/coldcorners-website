@@ -4,10 +4,12 @@ import { messages } from '../i18n/messages';
 interface Props { locale: Locale; page: Page }
 const { locale, page } = Astro.props;
 const current = languageFor(locale);
+const label = `${messages[locale].ui.language} (${current.name})`;
+const shortCode = current.tag.split('-')[0].toUpperCase();
 ---
-<details class="language-picker">
-  <summary aria-label={`${messages[locale].ui.language} (${current.name})`}>{current.name}</summary>
-  <nav aria-label={messages[locale].ui.language}>
+<details class="header-menu language-picker" name="header-menus">
+  <summary aria-label={label} title={label}>{shortCode}</summary>
+  <nav class="header-panel" aria-label={messages[locale].ui.language}>
     {languages.map(language => (
       <a href={pagePath(language.code, page === '404' ? 'home' : page)} hreflang={language.tag} lang={language.html}
         aria-current={language.code === locale ? 'true' : undefined}>{language.name}</a>
@@ -15,21 +17,10 @@ const current = languageFor(locale);
   </nav>
 </details>
 <script>
-  const picker = document.querySelector<HTMLDetailsElement>('.language-picker');
-  if (picker) {
-    picker.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && picker.open) {
-        picker.open = false;
-        picker.querySelector('summary')?.focus();
-      }
-    });
-    document.addEventListener('click', event => {
-      if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
-    });
-    const preserveSection = () => {
-      for (const link of picker.querySelectorAll<HTMLAnchorElement>('a')) link.hash = location.hash;
-    };
-    preserveSection();
-    window.addEventListener('hashchange', preserveSection);
+  const links = document.querySelectorAll<HTMLAnchorElement>('.language-picker a');
+  function preserveSection() {
+    for (const link of links) link.hash = location.hash;
   }
+  preserveSection();
+  window.addEventListener('hashchange', preserveSection);
 </script>

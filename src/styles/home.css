@@ -5,20 +5,14 @@
   background: radial-gradient(ellipse at 83% 4%, #192a34 0, transparent 32rem),
     linear-gradient(158deg, #101821, #0d151d 52%, #141a20);
 }
-.home-header, .home-footer {
+.home-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.2rem;
   flex-wrap: wrap;
 }
-.home-header {
-  border-bottom: 1px solid var(--fine-line);
-  padding-bottom: 1rem;
-}
-.home-header .brand { font-size: 1.2rem; }
-.home-header .page-links, .home-footer .page-links { gap: 0.25rem clamp(0.8rem, 2vw, 1.5rem); }
-.home-header .page-links a { color: var(--body); }
+.home-footer .page-links { gap: 0.25rem clamp(0.8rem, 2vw, 1.5rem); }
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
@@ -163,11 +157,6 @@
 }
 @media (max-width: 26rem) {
   .home { --section-space: 1.75rem; }
-  .home-header { gap: 0.3rem 0.65rem; }
-  .home-header .page-links { gap: 0.25rem 0.6rem; }
-  .home-header .brand { gap: 0.25rem; font-size: 1.05rem; }
-  .home-header .brand img { width: 1.9rem; height: 1.9rem; }
-  .home-header .page-links a { font-size: 0.875rem; }
   .gallery-label strong { font-size: 0.9375rem; }
   .hero-actions { gap: 0.8rem; }
 }

@@ -1,0 +1,148 @@
+.site-header {
+  --header-gap: clamp(0.375rem, 1.4vw, 1rem);
+  --header-target: 2.75rem;
+  --menu-width: var(--header-target);
+  --language-width: 3.5rem;
+  display: flex;
+  align-items: center;
+  gap: var(--header-gap);
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--line);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.site-header .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-inline-size: 0;
+  min-block-size: var(--header-target);
+  color: var(--text);
+  font-size: 1.125rem;
+  font-weight: 680;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.brand img { flex: none; inline-size: 2.25rem; block-size: 2.25rem; }
+.brand span { overflow: hidden; text-overflow: ellipsis; }
+
+.header-nav {
+  position: relative;
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--header-gap);
+  min-inline-size: var(--menu-width);
+}
+.header-nav > a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  inline-size: max-content;
+  min-block-size: var(--header-target);
+  color: var(--body);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.header-nav > a:hover, .header-nav > a[aria-current="page"] {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+/* Keep the natural width measurable while taking the link out of the row and tab order. */
+.header-nav > a:not([data-inline]), .header-nav > .header-overflow[data-empty] {
+  position: absolute;
+  inset-inline-end: 0;
+  visibility: hidden;
+}
+
+.header-menu { position: relative; flex: none; }
+.header-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--header-target);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  list-style: none;
+  cursor: pointer;
+}
+.header-menu > summary::-webkit-details-marker { display: none; }
+.header-menu > summary:hover, .header-menu[open] > summary { border-color: var(--accent); }
+.header-overflow > summary { inline-size: var(--menu-width); }
+.menu-icon {
+  inline-size: 1rem;
+  block-size: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  box-shadow: 0 -5px currentColor, 0 5px currentColor;
+}
+
+.language-picker { inline-size: var(--language-width); }
+.language-picker > summary { gap: 0.35rem; }
+.language-picker > summary::after {
+  content: "";
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.1rem) rotate(45deg);
+}
+.language-picker[open] > summary::after { transform: translateY(0.1rem) rotate(225deg); }
+
+.header-panel {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: calc(100% + 0.25rem);
+  inset-inline-end: 0;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 2 * var(--gutter));
+  max-block-size: min(28rem, 65vh);
+  max-block-size: min(28rem, 65dvh);
+  padding: 0.3rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  box-shadow: 0 0.4rem 1.25rem rgb(0 0 0 / 26%);
+}
+.header-overflow .header-panel { max-inline-size: calc(100vw - 2 * var(--gutter) - var(--language-width) - var(--header-gap)); }
+.header-panel a {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  padding: 0.3rem 0.65rem;
+  color: var(--body);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.header-panel a[hidden] { display: none; }
+.header-panel a:hover, .header-panel a:focus-visible, .header-panel a[aria-current] {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 22rem) {
+  .site-header { --header-gap: 4px; --language-width: max(44px, 2.25rem); --menu-width: max(44px, 2rem); }
+  .site-header .brand { gap: 4px; }
+  .language-picker > summary::after { display: none; }
+}
+
+/* The native menu works without scripting. Wide screens can show all links immediately. */
+@media (min-width: 52rem) {
+  .header-nav:not([data-fitted]) > a { position: static; visibility: visible; }
+  .header-nav:not([data-fitted]) > .header-overflow { position: absolute; inset-inline-end: 0; visibility: hidden; }
+}

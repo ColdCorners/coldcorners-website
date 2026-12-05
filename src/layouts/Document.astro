@@ -1,8 +1,7 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import Brand from '../components/Brand.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import PageLinks from '../components/PageLinks.astro';
-import LanguagePicker from '../components/LanguagePicker.astro';
 import { authorUrl, siteName } from '../site.mjs';
 import { messages } from '../i18n/messages';
 import { navigation } from '../i18n/links';
@@ -18,7 +17,7 @@ interface Props {
 }
 const { locale, page, title, description, updated, noindex } = Astro.props;
 const { ui } = messages[locale];
-const { help, footer } = navigation(locale);
+const { footer } = navigation(locale);
 const language = languageFor(locale);
 ---
 
@@ -30,13 +29,7 @@ const language = languageFor(locale);
   <body class="document-page">
     <a class="skip-link" href="#content">{ui.skip}</a>
     <div class="site-frame">
-      <header class="masthead">
-        <Brand locale={locale} />
-        <div class="header-tools">
-          <PageLinks label={ui.help} links={help} />
-          <LanguagePicker locale={locale} page={page} />
-        </div>
-      </header>
+      <SiteHeader locale={locale} page={page} />
       <main class="document-card" id="content">
         <header class="document-title">
           <h1>{title}</h1>

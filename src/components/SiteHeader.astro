@@ -1,0 +1,105 @@
+---
+import Brand from './Brand.astro';
+import LanguagePicker from './LanguagePicker.astro';
+import { navigation } from '../i18n/links';
+import { messages } from '../i18n/messages';
+import { pagePath, type Locale, type Page } from '../i18n/routing';
+import '../styles/header.css';
+
+interface Props { locale: Locale; page: Page }
+const { locale, page } = Astro.props;
+const { ui, home } = messages[locale];
+const links = [
+  { href: pagePath(locale) + '#screenshots', label: home.screenshots },
+  ...navigation(locale).help,
+];
+---
+<header class="site-header">
+  <Brand locale={locale} />
+  <nav class="header-nav" aria-label={ui.nav}>
+    {links.map(({ href, label }) => (
+      <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+    ))}
+    <details class="header-menu header-overflow" name="header-menus">
+      <summary aria-label={ui.menu} title={ui.menu}>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="header-panel">
+        {links.map(({ href, label }) => (
+          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+        ))}
+      </div>
+    </details>
+  </nav>
+  <LanguagePicker locale={locale} page={page} />
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const nav = header.querySelector<HTMLElement>('.header-nav')!;
+  const overflow = nav.querySelector<HTMLDetailsElement>('.header-overflow')!;
+  const toggle = overflow.querySelector('summary')!;
+  const inlineLinks = Array.from(nav.querySelectorAll<HTMLAnchorElement>(':scope > a'));
+  const menuLinks = overflow.querySelectorAll<HTMLAnchorElement>('a');
+
+  function fitLinks() {
+    const available = nav.getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(nav).columnGap);
+    const widths = inlineLinks.map(link => link.getBoundingClientRect().width);
+    const total = widths.reduce((sum, width) => sum + width, 0) + gap * (widths.length - 1);
+    const allFit = total <= available;
+    let remaining = available - toggle.getBoundingClientRect().width;
+    const focused = document.activeElement;
+    let nextFocus: HTMLElement | undefined;
+
+    inlineLinks.forEach((link, index) => {
+      const needed = widths[index] + gap;
+      const inline = allFit || needed <= remaining;
+      if (inline) remaining -= needed;
+      link.toggleAttribute('data-inline', inline);
+      menuLinks[index].hidden = inline;
+      if (inline && focused === menuLinks[index]) nextFocus = link;
+      if (!inline && focused === link) nextFocus = toggle;
+    });
+
+    if (allFit) {
+      overflow.open = false;
+      if (focused === toggle) nextFocus = inlineLinks[0];
+    }
+    overflow.toggleAttribute('data-empty', allFit);
+    nav.dataset.fitted = '';
+    nextFocus?.focus({ preventScroll: true });
+  }
+
+  fitLinks();
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(fitLinks);
+    [nav, toggle, ...inlineLinks].forEach(element => observer.observe(element));
+  } else {
+    window.addEventListener('resize', fitLinks);
+  }
+
+  const menus = header.querySelectorAll<HTMLDetailsElement>('.header-menu');
+  function closeOutside(event: Event) {
+    if (!(event.target instanceof Node)) return;
+    for (const menu of menus) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    }
+  }
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+
+  header.addEventListener('keydown', event => {
+    const open = header.querySelector<HTMLDetailsElement>('.header-menu[open]');
+    if (event.key === 'Escape' && open) {
+      open.open = false;
+      open.querySelector('summary')?.focus();
+    }
+  });
+  header.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a')) {
+      const open = event.target.closest<HTMLDetailsElement>('.header-menu[open]');
+      if (open) open.open = false;
+    }
+  });
+</script>

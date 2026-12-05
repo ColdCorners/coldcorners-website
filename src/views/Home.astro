@@ -1,12 +1,11 @@
 ---
 import '../styles/home.css';
 import BaseHead from '../components/BaseHead.astro';
-import Brand from '../components/Brand.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import PageLinks from '../components/PageLinks.astro';
 import ScreenshotGallery from '../components/ScreenshotGallery.astro';
 import { appIconUrl, appStoreUrl, authorUrl, siteName } from '../site.mjs';
 import { screenshotsFor } from '../screenshots';
-import LanguagePicker from '../components/LanguagePicker.astro';
 import RichText from '../components/RichText.astro';
 import { messages } from '../i18n/messages';
 import { navigation } from '../i18n/links';
@@ -18,7 +17,6 @@ const { ui, home: t, gallery } = messages[locale];
 const { help, footer } = navigation(locale);
 const screenshots = screenshotsFor(gallery);
 
-const headerLinks = [{ href: '#screenshots', label: t.screenshots }, ...help];
 const heroSmall = '/screenshots/hero-map-800.webp?v=2';
 const heroLarge = '/screenshots/hero-map-1440.webp?v=2';
 const description = t.description;
@@ -54,13 +52,7 @@ const app = {
   <body class="home">
     <a class="skip-link" href="#content">{ui.skip}</a>
     <div class="site-frame">
-      <header class="home-header">
-        <Brand locale={locale} />
-        <div class="header-tools">
-          <PageLinks label={ui.nav} links={headerLinks} />
-          <LanguagePicker locale={locale} page="home" />
-        </div>
-      </header>
+      <SiteHeader locale={locale} page="home" />
       <main id="content">
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-copy">
