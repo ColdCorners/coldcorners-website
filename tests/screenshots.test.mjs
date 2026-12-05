@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -13,19 +13,19 @@ function imagePaths(page) {
 
 for (const file of readdirSync(catalogs).filter(file => file.endsWith('.json'))) {
   const locale = file.slice(0, -5);
-  test(`${locale} pages use the available screenshot set at every size`, () => {
+  test(`${locale} pages use their own screenshots at every size`, () => {
     const language = locale === 'en' ? '' : `${locale}/`;
-    const localized = locale !== 'en' && existsSync(new URL(`screenshots/${language}`, dist));
-    const images = localized ? `/screenshots/${language}` : '/screenshots/';
+    const images = `/screenshots/${language}`;
     const gallery = scenes.flatMap(scene => ['-240', '-960', ''].map(size => images + scene + size + '.webp'));
     const home = imagePaths(language + 'index.html');
     const faq = imagePaths(language + 'faq/index.html');
     assert.deepEqual(home, new Set([...gallery, images + 'hero-map-800.webp',
       images + 'hero-map-1440.webp', images + 'coldcorners-social.jpg']));
-    assert.deepEqual(faq, new Set([localized ? images + 'corner-map.webp' : '/corner-map.webp',
+    assert.deepEqual(faq, new Set([locale === 'en' ? '/corner-map.webp' : images + 'corner-map.webp',
       images + 'shortcut-settings.webp']));
     for (const path of [...home, ...faq]) {
-      assert.ok(statSync(new URL(path.slice(1), dist)).isFile(), path);
+      const file = statSync(new URL(path.slice(1), dist));
+      assert.ok(file.isFile() && file.size > 0, path);
     }
   });
 }
