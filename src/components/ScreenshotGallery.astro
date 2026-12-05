@@ -3,8 +3,9 @@ import { screenshotsFor } from '../screenshots';
 import { messages } from '../i18n/messages';
 import type { Locale } from '../i18n/routing';
 interface Props { locale: Locale }
-const { gallery } = messages[Astro.props.locale];
-const screenshots = screenshotsFor(gallery);
+const { locale } = Astro.props;
+const { gallery } = messages[locale];
+const screenshots = screenshotsFor(locale);
 ---
 
 <section class="product-section" id="screenshots" aria-labelledby="screenshots-title">
@@ -13,7 +14,7 @@ const screenshots = screenshotsFor(gallery);
     <legend class="sr-only">{gallery.choose}</legend>
     <div class="gallery-grid" style={`--scene-count: ${screenshots.length}`}>
       {screenshots.map((scene, index) => {
-        const image = `/screenshots/${scene.id}`;
+        const { image } = scene;
         return (
           <Fragment>
             <input class="gallery-choice sr-only" type="radio" name="screenshot" id={`show-${scene.id}`} aria-controls={`preview-${scene.id}`} checked={index === 0} />

@@ -5,7 +5,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import PageLinks from '../components/PageLinks.astro';
 import ScreenshotGallery from '../components/ScreenshotGallery.astro';
 import { appIconUrl, appStoreUrl, authorUrl, siteName } from '../site.mjs';
-import { screenshotsFor } from '../screenshots';
+import { screenshotPath, screenshotsFor } from '../screenshots';
 import RichText from '../components/RichText.astro';
 import { messages } from '../i18n/messages';
 import { navigation } from '../i18n/links';
@@ -13,12 +13,12 @@ import { languageFor, pagePath, type Locale } from '../i18n/routing';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const { ui, home: t, gallery } = messages[locale];
+const { ui, home: t } = messages[locale];
 const { help, footer } = navigation(locale);
-const screenshots = screenshotsFor(gallery);
+const screenshots = screenshotsFor(locale);
 
-const heroSmall = '/screenshots/hero-map-800.webp?v=2';
-const heroLarge = '/screenshots/hero-map-1440.webp?v=2';
+const heroSmall = screenshotPath(locale, 'hero-map-800.webp?v=2');
+const heroLarge = screenshotPath(locale, 'hero-map-1440.webp?v=2');
 const description = t.description;
 const app = {
   '@context': 'https://schema.org',
@@ -31,7 +31,7 @@ const app = {
   downloadUrl: appStoreUrl,
   image: new URL(appIconUrl, Astro.site).href,
   description,
-  screenshot: screenshots.map(({ id }) => new URL(`/screenshots/${id}.webp`, Astro.site).href),
+  screenshot: screenshots.map(({ image }) => new URL(`${image}.webp`, Astro.site).href),
 };
 ---
 
@@ -42,7 +42,7 @@ const app = {
       title={t.title}
       description={description}
       shareImage={{
-        path: '/screenshots/coldcorners-social.jpg?v=snowflake',
+        path: screenshotPath(locale, 'coldcorners-social.jpg?v=snowflake'),
         alt: t.socialAlt,
         width: 1200, height: 630, type: 'image/jpeg',
       }}

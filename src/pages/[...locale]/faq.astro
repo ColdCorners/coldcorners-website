@@ -3,6 +3,7 @@ import Document from '../../layouts/Document.astro';
 import RichText from '../../components/RichText.astro';
 import { messages } from '../../i18n/messages';
 import { allLocalePaths } from '../../i18n/routing';
+import { screenshotPath } from '../../screenshots';
 export const getStaticPaths = allLocalePaths;
 const { locale } = Astro.props;
 const { actions, faq: t } = messages[locale];
@@ -48,7 +49,7 @@ const { actions, faq: t } = messages[locale];
       <p><RichText text={t.mapModes} locale={locale} /></p>
       <p>{t.mapClick}</p>
       <figure>
-        <img src="/corner-map.webp" width="1420" height="1072" loading="lazy" decoding="async" alt={t.mapAlt} />
+        <img src={screenshotPath(locale, 'corner-map.webp')} width="1420" height="1072" loading="lazy" decoding="async" alt={t.mapAlt} />
         <figcaption>{t.mapCaption}</figcaption>
       </figure>
     </details>
@@ -74,7 +75,7 @@ const { actions, faq: t } = messages[locale];
       <p><RichText text={t.shortRecord} locale={locale} /></p>
       <p><RichText text={t.shortClear} locale={locale} /></p>
       <figure>
-        <img src="/screenshots/shortcut-settings.webp" width="1420" height="1072" loading="lazy" decoding="async" alt={t.shortAlt} />
+        <img src={screenshotPath(locale, 'shortcut-settings.webp')} width="1420" height="1072" loading="lazy" decoding="async" alt={t.shortAlt} />
         <figcaption>{t.shortCaption}</figcaption>
       </figure>
     </details>
