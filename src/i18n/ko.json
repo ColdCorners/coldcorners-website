@@ -24,6 +24,7 @@
     "lead": "데스크탑을 표시하거나 화면 보호기를 시작하거나 Mission Control을 여는 핫 코너가 어느 디스플레이에서 작동할지 선택하세요. 발표할 때는 타이머로 모든 핫 코너를 잠시 멈출 수 있습니다.",
     "download": "Mac App Store에서 다운로드",
     "guide": "설정 안내 보기",
+    "compatibility": "[OS X 10.9 Mavericks 이상에서 사용 가능](compatibility)",
     "docklock": "DockLock Plus v2.3.0 및 DockLock Lite v1.7.0에 Corner Lock이 추가될 예정입니다. 해당 버전부터 Plus 구매자와 Lite 구독자는 별도의 앱 없이 핫 코너를 차단할 수 있습니다.",
     "openMap": "ColdCorners 디스플레이 배치도 스크린샷을 원본 크기로 열기",
     "mapAlt": "MacBook Pro의 왼쪽 위 모서리는 허용하고 Studio Display의 모서리는 모두 차단한 ColdCorners 설정.",
@@ -40,6 +41,7 @@
     "disabled": "모서리 차단이 꺼져 있습니다. 설정에서 다시 켤 수 있습니다.",
     "development": "ColdCorners를 개발하는 방법",
     "engine": "ColdCorners는 Dock을 원하는 디스플레이에 유지해 주는 제 Mac 앱 [DockLock](docklock)과 같은 엔진을 사용합니다. DockLock은 오랜 기간 사용과 테스트를 거친 앱입니다.",
+    "build": "오래된 Mac에서도 ColdCorners를 쓸 수 있도록 Objective-C와 직접 만든 라이브러리를 사용합니다. Apple이 새 API를 도입하면 해당 API를 지원하는 macOS 버전에서 활용할 수 있습니다.",
     "ai": "저는 AI로 아이디어를 탐색하고 ColdCorners 코드를 작성합니다. 변경 사항을 직접 검토하고 테스트하는 과정은 [코드의 주도권을 잃지 않고 AI를 사용하는 방법](ai)에서 설명합니다."
   },
   "gallery": {
@@ -89,6 +91,9 @@
     "displays": "macOS는 모든 디스플레이에서 같은 위치의 모서리에 같은 동작을 사용합니다. 예를 들어 왼쪽 위 모서리가 데스크탑을 표시한다면 ColdCorners로 MacBook에서는 허용하고 외장 디스플레이에서는 차단할 수 있습니다. 기존 키보드 단축키와 트랙패드 제스처는 그대로 작동합니다.",
     "unplugQ": "디스플레이 연결을 해제하면 어떻게 되나요?",
     "unplug": "ColdCorners는 디스플레이 조합별로 모드와 모서리 선택을 기억합니다. 모니터를 분리하면 노트북 구성을 사용하고 다시 연결하면 책상에서 사용하던 구성으로 돌아갑니다.",
+    "compatibilityQ": "ColdCorners는 어떤 macOS 버전을 지원하나요?",
+    "compatibility": "ColdCorners는 최신 macOS 기술을 활용하는 Mac 앱으로, OS X 10.9 Mavericks 이상에서 작동합니다. 저는 Apple의 최신 macOS SDK로 앱을 빌드합니다. Objective-C 덕분에 같은 앱에서도 새 API를 지원하는 시스템에서는 해당 API를 사용하고, 필요한 경우에는 이전 API를 사용할 수 있습니다.",
+    "compatibilityLibrary": "ColdCorners는 Apple의 프레임워크와 제가 수년간 직접 개발하고 테스트한 라이브러리를 사용합니다. 제 모든 프로젝트에서 이 라이브러리를 사용합니다. 외부 라이브러리에 의존하지 않아 이전 macOS 버전도 무리 없이 계속 지원할 수 있습니다.",
     "timers": "타이머, 단축키 및 메뉴 막대",
     "timerQ": "발표하는 동안 모든 핫 코너를 차단할 수 있나요?",
     "timer": "메뉴 막대의 ColdCorners 아이콘을 클릭하고 **모든 핫 코너 차단**을 선택하세요. 5분, 15분, 30분, 1시간, 2시간 또는 **해제할 때까지** 중에서 선택할 수 있습니다. 시간을 정하면 메뉴에 종료 시각이 표시됩니다.",
@@ -132,6 +137,7 @@
     "setupTitle": "설정 도움말",
     "setup": "[설정 안내](setup)에서는 macOS에서 동작을 지정하고 특정 디스플레이에서 차단하는 방법을 설명합니다. 접근 권한 요청이 표시되거나 모서리가 계속 작동하면 [권한 및 문제 해결](permissions)을 참고하세요.",
     "reportTitle": "버그 신고 또는 기능 제안",
+    "compatibility": "핫 코너 설정 위치는 macOS 버전에 따라 다릅니다. ColdCorners에서 **핫 코너 설정 열기...**를 선택하면 알맞은 설정 화면이 열립니다. [지원하는 macOS 버전 보기](compatibility).",
     "report": "[GitHub에서 ColdCorners의 기존 이슈를 확인](issues)하거나 [새 이슈를 등록](newIssue)하세요. 모서리가 예상과 다르게 동작한다면 개발자가 문제를 재현할 수 있도록 다음 내용을 포함해 주세요.",
     "versions": "macOS 버전과 앱 정보에 표시된 ColdCorners 버전.",
     "arrangement": "디스플레이 배치, 테스트한 모서리, macOS에서 지정한 동작.",

@@ -58,7 +58,7 @@
 }
 .primary-link:hover { color: #201911; background: #ffc79e; }
 .text-link { text-decoration-thickness: 1px; }
-.hero-copy .docklock-note { max-width: 54ch; margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); }
+.hero-copy .hero-note { max-width: 54ch; margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); }
 .hero-image, .gallery-image { display: block; }
 .hero-image {
   overflow: hidden;

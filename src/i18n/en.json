@@ -24,6 +24,7 @@
     "lead": "Choose which Hot Corners respond on each display, whether they show the desktop, start the screen saver, or open Mission Control. Pause them all on a timer when you present.",
     "download": "Download on the Mac App Store",
     "guide": "Read the setup guide",
+    "compatibility": "[Works with OS X 10.9 Mavericks and later](compatibility)",
     "docklock": "Corner Lock is coming to DockLock Plus v2.3.0 and DockLock Lite v1.7.0. From those versions onward, Plus owners and Lite subscribers can lock Hot Corners without a separate app.",
     "openMap": "Open the full-size ColdCorners display map screenshot",
     "mapAlt": "ColdCorners Settings with the top left Hot Corner allowed on the MacBook Pro and no corners allowed on the Studio Display.",
@@ -40,6 +41,7 @@
     "disabled": "Corner blocking is off. Check Settings to turn it back on.",
     "development": "How I build ColdCorners",
     "engine": "ColdCorners uses the same engine as [DockLock](docklock), my long-standing, well-tested Mac app for keeping the Dock on the display you choose.",
+    "build": "I use Objective-C and my own library to keep ColdCorners running on older Macs. When Apple introduces a new API, I can use it on the macOS versions that support it.",
     "ai": "I use AI to explore ideas and write code for ColdCorners. I explain how I review and test those changes in [How to Use AI Without Losing Control of Your Code](ai)."
   },
   "gallery": {
@@ -69,6 +71,9 @@
     "title": "Frequently Asked Questions",
     "description": "Learn how to choose which macOS Hot Corners work on each display, pause them for a presentation, and record a keyboard shortcut in ColdCorners.",
     "getting": "Getting started",
+    "compatibilityQ": "Which versions of macOS does ColdCorners support?",
+    "compatibility": "ColdCorners is a modern Mac app that runs on OS X 10.9 Mavericks and later. I build it with Apple's latest macOS SDK. With Objective-C, the same app can use newer APIs where they're available and fall back to older ones where needed.",
+    "compatibilityLibrary": "ColdCorners uses Apple's frameworks and a library I've developed and tested for years. I use that library in all my projects. With no third-party libraries to depend on, I can keep supporting older macOS releases.",
     "timers": "Timers, shortcuts, and the menu bar",
     "permissions": "Permissions and troubleshooting",
     "firstQ": "How do I set up my first corner?",
@@ -134,6 +139,7 @@
     "contactTitle": "Contact the developer privately",
     "storeTitle": "App Store purchases",
     "setup": "The [setup guide](setup) walks through assigning an action in macOS and blocking it on one display. For an access prompt or a corner that still activates, see [permissions and troubleshooting](permissions).",
+    "compatibility": "The location of Hot Corners settings depends on your macOS version. Choose **Open Hot Corners Settings...** in ColdCorners to open the right pane. [See supported macOS versions](compatibility).",
     "report": "[Browse ColdCorners issues on GitHub](issues) to see existing reports, or [open a new issue](newIssue). For a corner that behaves unexpectedly, include these details so the developer can reproduce it.",
     "screenshot": "A screenshot of the display map can help. GitHub issues are public, so remove personal details before posting.",
     "contact": "Email {email} to reach Ighor July for private support or a privacy request. Include only the details needed for your question. [How support information is handled](privacySupport).",

@@ -24,6 +24,7 @@
     "lead": "Elige en qué pantalla responde cada esquina, ya sea para mostrar el escritorio, iniciar el salvapantallas o abrir Mission Control. Durante una presentación puedes pausarlas todas con un temporizador.",
     "download": "Descargar en el Mac App Store",
     "guide": "Leer la guía de configuración",
+    "compatibility": "[Compatible con OS X 10.9 Mavericks y versiones posteriores](compatibility)",
     "docklock": "Corner Lock llegará con DockLock Plus v2.3.0 y DockLock Lite v1.7.0. A partir de esas versiones, quienes hayan comprado Plus o tengan una suscripción a Lite podrán bloquear las esquinas activas sin instalar otra app.",
     "openMap": "Abrir a tamaño completo la captura del mapa de pantallas de ColdCorners",
     "mapAlt": "Ajustes de ColdCorners con la esquina superior izquierda permitida en el MacBook Pro y todas las esquinas bloqueadas en el Studio Display.",
@@ -40,6 +41,7 @@
     "disabled": "El bloqueo está desactivado. Puedes volver a activarlo en Ajustes.",
     "development": "Cómo desarrollo ColdCorners",
     "engine": "ColdCorners usa el mismo motor que [DockLock](docklock), mi app para Mac probada durante años que mantiene el Dock en la pantalla que elijas.",
+    "build": "Uso Objective-C y mi propia biblioteca para que ColdCorners siga funcionando en los Mac más antiguos. Cuando Apple incorpora una nueva API, puedo usarla en las versiones de macOS que la admiten.",
     "ai": "Uso la IA para explorar ideas y escribir código para ColdCorners. En [Cómo usar la IA sin perder el control de tu código](ai) explico cómo reviso y pruebo esos cambios."
   },
   "gallery": {
@@ -89,6 +91,9 @@
     "displays": "macOS asigna la misma acción a una esquina en todas las pantallas. Por ejemplo, si la esquina superior izquierda muestra el escritorio, puedes permitirla en el MacBook y bloquearla en la pantalla externa. Tus demás atajos de teclado y gestos del trackpad siguen funcionando.",
     "unplugQ": "¿Qué pasa si desconecto una pantalla?",
     "unplug": "ColdCorners recuerda el modo y las esquinas de cada combinación de pantallas. Desconecta el monitor para usar los ajustes del portátil. Vuelve a conectarlo para recuperar los del escritorio.",
+    "compatibilityQ": "¿Con qué versiones de macOS es compatible ColdCorners?",
+    "compatibility": "ColdCorners es una app moderna para Mac que funciona desde OS X 10.9 Mavericks. La compilo con el SDK más reciente de Apple para macOS. Con Objective-C, la misma app puede usar las API más recientes cuando están disponibles y recurrir a otras anteriores cuando hace falta.",
+    "compatibilityLibrary": "ColdCorners utiliza los frameworks de Apple y una biblioteca propia que llevo años desarrollando y probando. La uso en todos mis proyectos. Como la app no depende de bibliotecas de terceros, me resulta sencillo mantener la compatibilidad con versiones anteriores de macOS.",
     "timers": "Temporizadores, atajos y barra de menús",
     "timerQ": "¿Puedo bloquear todas las esquinas durante una presentación?",
     "timer": "Haz clic en el icono de ColdCorners de la barra de menús y elige **Bloquear todas las esquinas activas**. Selecciona 5, 15 o 30 minutos, 1 o 2 horas, o **Hasta que se desactive el bloqueo**. Si eliges una duración, el menú muestra la hora de finalización.",
@@ -132,6 +137,7 @@
     "setupTitle": "Ayuda para la configuración",
     "setup": "La [guía de configuración](setup) explica cómo asignar una acción en macOS y bloquearla en una pantalla. Si aparece una solicitud de acceso o una esquina sigue activándose, consulta [permisos y solución de problemas](permissions).",
     "reportTitle": "Informar de un error o sugerir una función",
+    "compatibility": "La ubicación de los ajustes de las esquinas activas depende de tu versión de macOS. En ColdCorners, elige **Abrir ajustes de esquinas activas...** para ir al panel correspondiente. [Consulta las versiones de macOS compatibles](compatibility).",
     "report": "[Consulta las incidencias de ColdCorners en GitHub](issues) para ver los informes existentes o [abre una incidencia](newIssue). Si una esquina se comporta de forma inesperada, incluye estos datos para que el desarrollador pueda reproducir el problema.",
     "versions": "Tu versión de macOS y la versión de ColdCorners que aparece en Acerca de.",
     "arrangement": "La disposición de las pantallas, la esquina que probaste y la acción asignada en macOS.",

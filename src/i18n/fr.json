@@ -24,6 +24,7 @@
     "lead": "Choisissez sur quel écran un coin peut afficher le bureau, lancer l'économiseur d'écran ou ouvrir Mission Control. Pendant une présentation, mettez tous les coins en pause pour la durée de votre choix.",
     "download": "Télécharger sur le Mac App Store",
     "guide": "Lire le guide de configuration",
+    "compatibility": "[Compatible à partir d'OS X 10.9 Mavericks](compatibility)",
     "docklock": "Corner Lock arrive dans DockLock Plus v2.3.0 et DockLock Lite v1.7.0. À partir de ces versions, les propriétaires de Plus et les abonnés à Lite pourront bloquer les coins actifs sans app supplémentaire.",
     "openMap": "Ouvrir la capture du plan des écrans de ColdCorners en taille réelle",
     "mapAlt": "Réglages de ColdCorners avec le coin supérieur gauche autorisé sur le MacBook Pro et tous les coins bloqués sur le Studio Display.",
@@ -40,6 +41,7 @@
     "disabled": "Le blocage est désactivé. Vous pouvez le réactiver dans Réglages.",
     "development": "Comment je développe ColdCorners",
     "engine": "ColdCorners utilise le même moteur que [DockLock](docklock), mon app Mac éprouvée depuis des années qui maintient le Dock sur l'écran de votre choix.",
+    "build": "J'utilise Objective-C et ma propre bibliothèque pour que ColdCorners continue de fonctionner sur les anciens Mac. Quand Apple ajoute une API, je peux l'utiliser sur les versions de macOS qui la prennent en charge.",
     "ai": "J'utilise l'IA pour explorer des idées et écrire du code pour ColdCorners. J'explique comment je relis et teste ces changements dans [Comment utiliser l'IA sans perdre le contrôle de son code](ai)."
   },
   "gallery": {
@@ -89,6 +91,9 @@
     "displays": "macOS attribue la même action à un coin sur tous les écrans. Si le coin supérieur gauche affiche le bureau, vous pouvez l'autoriser sur votre MacBook et le bloquer sur l'écran externe. Vos raccourcis clavier et gestes du trackpad habituels continuent de fonctionner.",
     "unplugQ": "Que se passe-t-il si je débranche un écran ?",
     "unplug": "ColdCorners mémorise le mode et les coins pour chaque combinaison d'écrans. Débranchez le moniteur pour retrouver la configuration du portable. Rebranchez-le pour revenir à celle de votre poste de travail.",
+    "compatibilityQ": "Quelles versions de macOS sont compatibles avec ColdCorners ?",
+    "compatibility": "ColdCorners est une app Mac moderne qui fonctionne à partir d'OS X 10.9 Mavericks. Je la compile avec le dernier SDK macOS d'Apple. Grâce à Objective-C, la même app peut utiliser les API récentes lorsqu'elles sont disponibles et faire appel à des API plus anciennes si nécessaire.",
+    "compatibilityLibrary": "ColdCorners utilise les frameworks d'Apple et une bibliothèque que je développe et teste depuis des années. Je m'en sers dans tous mes projets. Comme l'app ne dépend d'aucune bibliothèque tierce, il m'est facile de continuer à prendre en charge les anciennes versions de macOS.",
     "timers": "Minuterie, raccourcis et barre des menus",
     "timerQ": "Puis-je bloquer tous les coins pendant une présentation ?",
     "timer": "Cliquez sur l'icône de ColdCorners dans la barre des menus et choisissez **Bloquer tous les coins actifs**. Sélectionnez 5, 15 ou 30 minutes, 1 ou 2 heures, ou **Jusqu'à la désactivation**. Pour un blocage temporaire, le menu indique l'heure de fin.",
@@ -132,6 +137,7 @@
     "setupTitle": "Aide à la configuration",
     "setup": "Le [guide de configuration](setup) montre comment attribuer une action dans macOS et la bloquer sur un écran. Pour une demande d'accès ou un coin qui se déclenche encore, consultez la rubrique [autorisations et dépannage](permissions).",
     "reportTitle": "Signaler un bug ou suggérer une fonctionnalité",
+    "compatibility": "L'emplacement des réglages des coins actifs dépend de votre version de macOS. Dans ColdCorners, choisissez **Ouvrir les réglages des coins actifs...** pour accéder au bon panneau. [Voir les versions de macOS compatibles](compatibility).",
     "report": "[Consultez les signalements ColdCorners sur GitHub](issues) ou [ouvrez un nouveau ticket](newIssue). Si un coin se comporte de façon inattendue, indiquez les éléments suivants pour aider le développeur à reproduire le problème.",
     "versions": "Votre version de macOS et la version de ColdCorners indiquée dans À propos.",
     "arrangement": "La disposition de vos écrans, le coin testé et l'action attribuée dans macOS.",

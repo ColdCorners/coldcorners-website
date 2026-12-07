@@ -24,6 +24,7 @@
     "lead": "Wähle für jedes Display, welche Ecken den Schreibtisch einblenden, den Bildschirmschoner starten oder Mission Control öffnen dürfen. Bei einer Präsentation kannst du alle Ecken für eine bestimmte Zeit pausieren.",
     "download": "Im Mac App Store laden",
     "guide": "Anleitung zur Einrichtung",
+    "compatibility": "[Läuft ab OS X 10.9 Mavericks](compatibility)",
     "docklock": "Corner Lock kommt mit DockLock Plus v2.3.0 und DockLock Lite v1.7.0. Ab diesen Versionen können Plus-Käufer und Lite-Abonnenten aktive Ecken ohne zusätzliche App sperren.",
     "openMap": "Bildschirmfoto der Displayanordnung in ColdCorners in voller Größe öffnen",
     "mapAlt": "ColdCorners-Einstellungen mit freigegebener oberer linker Ecke auf dem MacBook Pro und gesperrten Ecken auf dem Studio Display.",
@@ -40,6 +41,7 @@
     "disabled": "Die Ecksperre ist aus. In den Einstellungen kannst du sie wieder einschalten.",
     "development": "Wie ich ColdCorners entwickle",
     "engine": "ColdCorners nutzt dieselbe Technik wie [DockLock](docklock), meine seit Jahren bewährte Mac-App, die das Dock auf dem gewählten Display hält.",
+    "build": "Mit Objective-C und meiner eigenen Bibliothek sorge ich dafür, dass ColdCorners auch auf älteren Macs läuft. Wenn Apple eine neue API einführt, kann ich sie auf den macOS-Versionen nutzen, die sie unterstützen.",
     "ai": "Ich nutze KI, um Ideen auszuprobieren und Code für ColdCorners zu schreiben. Wie ich die Änderungen prüfe und teste, beschreibe ich in [KI nutzen, ohne die Kontrolle über den eigenen Code zu verlieren](ai)."
   },
   "gallery": {
@@ -89,6 +91,9 @@
     "displays": "macOS verwendet für dieselbe Ecke auf allen Displays dieselbe Aktion. Zeigt die obere linke Ecke den Schreibtisch an, kannst du sie auf dem MacBook zulassen und auf dem externen Display sperren. Deine sonstigen Tastaturkurzbefehle und Trackpadgesten funktionieren weiterhin.",
     "unplugQ": "Was passiert, wenn ich ein Display trenne?",
     "unplug": "ColdCorners merkt sich Modus und Ecken für jede Displaykombination. Trenne den Monitor, um zu deiner Laptop-Konfiguration zu wechseln. Schließt du ihn wieder an, gelten die Einstellungen für deinen Arbeitsplatz.",
+    "compatibilityQ": "Welche macOS-Versionen unterstützt ColdCorners?",
+    "compatibility": "ColdCorners ist eine moderne Mac-App und läuft ab OS X 10.9 Mavericks. Ich entwickle sie mit dem neuesten macOS-SDK von Apple. Dank Objective-C kann dieselbe App neuere APIs nutzen, wo sie verfügbar sind, und bei Bedarf auf ältere zurückgreifen.",
+    "compatibilityLibrary": "ColdCorners verwendet Apples Frameworks und eine eigene Bibliothek, die ich seit Jahren weiterentwickle und teste. Ich nutze sie in allen meinen Projekten. Da die App keine Bibliotheken von Drittanbietern benötigt, kann ich ältere macOS-Versionen weiterhin gut unterstützen.",
     "timers": "Timer, Kurzbefehle und Menüleiste",
     "timerQ": "Kann ich während einer Präsentation alle Ecken sperren?",
     "timer": "Klicke auf das ColdCorners-Symbol in der Menüleiste und wähle **Alle aktiven Ecken blockieren**. Wähle 5, 15 oder 30 Minuten, 1 oder 2 Stunden oder **Bis zur Deaktivierung**. Bei einer zeitlich begrenzten Sperre zeigt das Menü die Endzeit.",
@@ -132,6 +137,7 @@
     "setupTitle": "Hilfe bei der Einrichtung",
     "setup": "Die [Anleitung zur Einrichtung](setup) zeigt, wie du in macOS eine Aktion zuweist und sie auf einem Display sperrst. Bei einer Zugriffsanfrage oder einer Ecke, die weiter reagiert, helfen die [Hinweise zu Berechtigungen und Fehlerbehebung](permissions).",
     "reportTitle": "Fehler melden oder Funktion vorschlagen",
+    "compatibility": "Wo du die aktiven Ecken einstellst, hängt von deiner macOS-Version ab. Mit **Einstellungen für aktive Ecken öffnen...** gelangst du in ColdCorners direkt zum passenden Bereich. [Unterstützte macOS-Versionen ansehen](compatibility).",
     "report": "[Sieh dir die Meldungen zu ColdCorners auf GitHub an](issues) oder [erstelle eine neue Meldung](newIssue). Verhält sich eine Ecke unerwartet, helfen dem Entwickler die folgenden Angaben, das Problem nachzustellen.",
     "versions": "Deine macOS-Version und die ColdCorners-Version aus dem Fenster \"Über\".",
     "arrangement": "Die Displayanordnung, die getestete Ecke und die in macOS zugewiesene Aktion.",

@@ -24,6 +24,7 @@
     "lead": "Escolha em quais telas cada canto pode mostrar a Mesa, iniciar o protetor de tela ou abrir o Mission Control. Durante uma apresentação, pause todos os cantos pelo tempo que precisar.",
     "download": "Baixar na Mac App Store",
     "guide": "Ler o guia de configuração",
+    "compatibility": "[Funciona a partir do OS X 10.9 Mavericks](compatibility)",
     "docklock": "O Corner Lock chegará ao DockLock Plus na versão 2.3.0 e ao DockLock Lite na versão 1.7.0. A partir dessas versões, quem comprou o Plus ou assina o Lite poderá bloquear os cantos sem instalar outro app.",
     "openMap": "Abrir a captura do mapa de telas do ColdCorners em tamanho original",
     "mapAlt": "Ajustes do ColdCorners com o canto superior esquerdo permitido no MacBook Pro e todos os cantos bloqueados no Studio Display.",
@@ -40,6 +41,7 @@
     "disabled": "O bloqueio está desativado. Para reativá-lo, abra os Ajustes.",
     "development": "Como desenvolvo o ColdCorners",
     "engine": "O ColdCorners usa o mesmo mecanismo do [DockLock](docklock), meu app para Mac testado ao longo de anos para manter o Dock na tela que você escolher.",
+    "build": "Uso Objective-C e minha própria biblioteca para manter o ColdCorners funcionando em Macs mais antigos. Quando a Apple lança uma nova API, posso usá-la nas versões do macOS que oferecem suporte a ela.",
     "ai": "Uso IA para explorar ideias e escrever código para o ColdCorners. Explico como reviso e testo essas mudanças em [Como usar IA sem perder o controle do seu código](ai)."
   },
   "gallery": {
@@ -89,6 +91,9 @@
     "displays": "O macOS usa a mesma ação para um determinado canto em todas as telas. Se o canto superior esquerdo mostra a Mesa, por exemplo, você pode permiti-lo no MacBook e bloqueá-lo na tela externa. Seus atalhos de teclado e gestos do trackpad continuam funcionando.",
     "unplugQ": "O que acontece quando desconecto uma tela?",
     "unplug": "O ColdCorners lembra o modo e os cantos escolhidos para cada combinação de telas. Desconecte o monitor para usar os ajustes do notebook. Reconecte-o para recuperar os ajustes da mesa de trabalho.",
+    "compatibilityQ": "Quais versões do macOS são compatíveis com o ColdCorners?",
+    "compatibility": "O ColdCorners é um app moderno para Mac que funciona a partir do OS X 10.9 Mavericks. Eu o compilo com o SDK mais recente da Apple para macOS. Com Objective-C, o mesmo app pode usar APIs mais novas quando disponíveis e recorrer às antigas quando necessário.",
+    "compatibilityLibrary": "O ColdCorners usa os frameworks da Apple e uma biblioteca própria que desenvolvo e testo há anos. Uso essa biblioteca em todos os meus projetos. Como o app não depende de bibliotecas de terceiros, fica fácil manter a compatibilidade com versões mais antigas do macOS.",
     "timers": "Temporizadores, atalhos e barra de menus",
     "timerQ": "Posso bloquear todos os cantos durante uma apresentação?",
     "timer": "Clique no ícone do ColdCorners na barra de menus e escolha **Bloquear todos os cantos de acesso rápido**. Selecione 5, 15 ou 30 minutos, 1 ou 2 horas, ou **Até desativar o bloqueio**. Se escolher uma duração, o menu mostrará o horário de término.",
@@ -132,6 +137,7 @@
     "setupTitle": "Ajuda com a configuração",
     "setup": "O [guia de configuração](setup) mostra como atribuir uma ação no macOS e bloqueá-la em uma tela. Se aparecer um pedido de acesso ou um canto continuar sendo ativado, consulte [permissões e solução de problemas](permissions).",
     "reportTitle": "Relatar um erro ou sugerir um recurso",
+    "compatibility": "A localização dos ajustes dos cantos de acesso rápido varia conforme a versão do macOS. No ColdCorners, selecione **Abrir ajustes dos cantos de acesso rápido...** para ir ao painel correspondente. [Veja as versões compatíveis do macOS](compatibility).",
     "report": "[Consulte os relatos do ColdCorners no GitHub](issues) ou [abra uma nova ocorrência](newIssue). Se um canto se comportar de forma inesperada, inclua estas informações para que o desenvolvedor possa reproduzir o problema.",
     "versions": "Sua versão do macOS e a versão do ColdCorners exibida em Sobre.",
     "arrangement": "A disposição das telas, o canto testado e a ação atribuída no macOS.",

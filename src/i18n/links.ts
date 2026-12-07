@@ -22,6 +22,7 @@ export function textLinks(locale: Locale): Record<string, string> {
   return {
     home: pagePath(locale), faq, privacy, support: pagePath(locale, 'support'),
     setup: faq + '#setup', permissions: faq + '#permissions',
+    compatibility: faq + '#macos-compatibility',
     privacySupport: privacy + '#support', menu: pagePath(locale) + '#menu-status',
     issues: issuesUrl, newIssue: issuesUrl + '/new',
     purchase: 'https://reportaproblem.apple.com/',

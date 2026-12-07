@@ -24,6 +24,7 @@
     "lead": "你可以决定在哪些显示器上用触发角显示桌面、启动屏幕保护程序或打开调度中心。做演示时，还可以设置计时器，让所有触发角暂时休息。",
     "download": "在 Mac App Store 下载",
     "guide": "阅读设置指南",
+    "compatibility": "[支持 OS X 10.9 Mavericks 及更高版本](compatibility)",
     "docklock": "DockLock Plus v2.3.0 和 DockLock Lite v1.7.0 将加入 Corner Lock 功能。从这些版本起，已购买 Plus 或订阅 Lite 的用户无需另外安装应用就能屏蔽触发角。",
     "openMap": "打开 ColdCorners 显示器布局的原尺寸截图",
     "mapAlt": "ColdCorners 设置中允许 MacBook Pro 的左上角，同时屏蔽了 Studio Display 的所有边角。",
@@ -40,6 +41,7 @@
     "disabled": "触发角屏蔽已关闭。你可以在设置中重新开启。",
     "development": "我如何开发 ColdCorners",
     "engine": "ColdCorners 与 [DockLock](docklock) 使用同一套引擎。DockLock 是我开发的 Mac 应用，多年来经过充分测试，可将程序坞固定在你选择的显示器上。",
+    "build": "我使用 Objective-C 和自己开发的库，让 ColdCorners 也能在较早的 Mac 上运行。Apple 推出新 API 后，我就可以在支持它的 macOS 版本上使用它。",
     "ai": "我用 AI 探索想法并编写 ColdCorners 的代码。在[如何使用 AI 而不失去对代码的掌控](ai)一文中，我介绍了自己如何审查和测试这些改动。"
   },
   "gallery": {
@@ -89,6 +91,9 @@
     "displays": "macOS 在各台显示器的同一边角使用相同的操作。例如，如果左上角用来显示桌面，你可以用 ColdCorners 在 MacBook 上允许这个角，在外接显示器上屏蔽它。平时用的键盘快捷键和触控板手势仍然有效。",
     "unplugQ": "断开显示器会发生什么？",
     "unplug": "ColdCorners 会记住每种显示器组合使用的模式和所选边角。断开外接显示器后，会切换到笔记本的配置。重新连接即可恢复桌面配置。",
+    "compatibilityQ": "ColdCorners 支持哪些 macOS 版本？",
+    "compatibility": "ColdCorners 是一款采用现代 macOS 技术的 Mac 应用，从 OS X 10.9 Mavericks 起就能运行。我使用 Apple 最新的 macOS SDK 构建它。借助 Objective-C，同一款应用可以在系统支持时使用较新的 API，需要时则调用较早的 API。",
+    "compatibilityLibrary": "ColdCorners 使用 Apple 的系统框架和我自己开发的库。多年来，我一直在开发和测试这个库，并在自己的所有项目中使用它。由于应用不依赖第三方库，我可以轻松地继续支持较早的 macOS 版本。",
     "timers": "计时器、快捷键和菜单栏",
     "timerQ": "演示时可以屏蔽所有触发角吗？",
     "timer": "点按菜单栏中的 ColdCorners 图标，选择**阻止所有触发角**。可选 5、15 或 30 分钟，1 或 2 小时，也可以选择**直到手动关闭**。使用定时屏蔽时，菜单会显示结束时间。",
@@ -132,6 +137,7 @@
     "setupTitle": "设置帮助",
     "setup": "[设置指南](setup)介绍了如何在 macOS 中指定操作，并在某一台显示器上屏蔽该操作。如果看到访问权限提示，或者某个角仍然会触发，请参阅[权限和故障排除](permissions)。",
     "reportTitle": "报告错误或建议新功能",
+    "compatibility": "触发角设置的位置因 macOS 版本而异。在 ColdCorners 中选择**打开触发角设置...**即可进入对应的设置面板。[查看支持的 macOS 版本](compatibility)。",
     "report": "[在 GitHub 上查看已有的 ColdCorners 问题](issues)，或[提交新问题](newIssue)。如果边角的表现与预期不同，请提供以下信息，方便开发者复现问题。",
     "versions": "macOS 版本，以及 ColdCorners 的\"关于\"窗口中显示的应用版本。",
     "arrangement": "显示器的排列、你测试的边角，以及在 macOS 中指定的操作。",

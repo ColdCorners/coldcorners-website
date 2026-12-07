@@ -24,6 +24,7 @@
     "lead": "デスクトップの表示、スクリーンセーバの開始、Mission Control の起動など、ホットコーナーが反応する場所をディスプレイごとに選べます。プレゼン中は時間を指定してすべてのコーナーを休ませましょう。",
     "download": "Mac App Store からダウンロード",
     "guide": "設定ガイドを読む",
+    "compatibility": "[OS X 10.9 Mavericks 以降に対応](compatibility)",
     "docklock": "Corner Lock は DockLock Plus v2.3.0 と DockLock Lite v1.7.0 で導入予定です。これらのバージョン以降では、Plus を購入した方と Lite をサブスクリプションで利用している方は、別のアプリを入れずにホットコーナーをブロックできます。",
     "openMap": "ColdCorners のディスプレイ配置図を原寸で開く",
     "mapAlt": "MacBook Pro の左上を許可し、Studio Display のすべてのコーナーをブロックした ColdCorners の設定画面。",
@@ -40,6 +41,7 @@
     "disabled": "コーナーのブロックはオフです。設定で再びオンにできます。",
     "development": "ColdCorners ができるまで",
     "engine": "ColdCorners は、選んだディスプレイに Dock を固定する私の Mac アプリ [DockLock](docklock) と同じエンジンを使っています。DockLock は長年にわたりテストを重ねてきました。",
+    "build": "古い Mac でも ColdCorners を使い続けられるように、私は Objective-C と自作のライブラリを使っています。Apple が新しい API を導入したら、それに対応する macOS で活用できます。",
     "ai": "私はアイデアを試したり ColdCorners のコードを書いたりする際に AI を使っています。変更をどのようにレビューしてテストするかは、[コードの主導権を手放さずに AI を使う方法](ai)で紹介しています。"
   },
   "gallery": {
@@ -89,6 +91,9 @@
     "displays": "macOS では同じ位置のコーナーに、すべてのディスプレイで同じ操作が割り当てられます。たとえば左上でデスクトップを表示する場合、ColdCorners で MacBook の左上は許可し、外部ディスプレイの左上はブロックできます。普段のキーボードショートカットやトラックパッドのジェスチャは引き続き使えます。",
     "unplugQ": "ディスプレイを外すとどうなりますか？",
     "unplug": "ColdCorners はディスプレイの組み合わせごとにモードとコーナーを記憶します。モニタを外すとノート単体の設定に切り替わり、接続し直すとデスク用の設定が復元されます。",
+    "compatibilityQ": "ColdCorners はどのバージョンの macOS に対応していますか？",
+    "compatibility": "ColdCorners は現在の macOS の技術を使った Mac アプリで、OS X 10.9 Mavericks 以降で動作します。ビルドには Apple の最新の macOS SDK を使っています。Objective-C の柔軟性を生かして、同じアプリでも新しい API が使える環境ではそれを利用し、必要に応じて従来の API を使います。",
+    "compatibilityLibrary": "ColdCorners が使っているのは、Apple のフレームワークと、私が長年開発とテストを重ねてきたライブラリです。このライブラリは私のすべてのプロジェクトで使っています。外部のライブラリに依存していないので、古い macOS への対応も無理なく続けられます。",
     "timers": "タイマー、ショートカット、メニューバー",
     "timerQ": "プレゼン中だけすべてのコーナーをブロックできますか？",
     "timer": "メニューバーの ColdCorners アイコンをクリックし、**すべてのホットコーナーをブロック**を選びます。5 分、15 分、30 分、1 時間、2 時間、または**解除するまで**を選択できます。時間を指定すると終了時刻がメニューに表示されます。",
@@ -132,6 +137,7 @@
     "setupTitle": "設定のヘルプ",
     "setup": "[設定ガイド](setup)では、macOS で操作を割り当て、特定のディスプレイだけでブロックする手順を説明します。アクセス許可を求められたときや、コーナーが反応し続けるときは[権限とトラブルシューティング](permissions)をご覧ください。",
     "reportTitle": "不具合の報告と機能のリクエスト",
+    "compatibility": "ホットコーナーの設定場所は macOS のバージョンによって異なります。ColdCorners で**ホットコーナーの設定を開く...**を選ぶと、お使いのバージョンに合った設定画面が開きます。[対応する macOS のバージョンを確認する](compatibility)。",
     "report": "[GitHub で ColdCorners の既存の報告を確認](issues)するか、[新しい Issue を作成](newIssue)してください。コーナーの動作が予想と異なる場合は、開発者が再現できるよう次の情報を添えてください。",
     "versions": "macOS のバージョンと、アプリの情報画面に表示される ColdCorners のバージョン。",
     "arrangement": "ディスプレイの配置、試したコーナー、macOS で割り当てた操作。",

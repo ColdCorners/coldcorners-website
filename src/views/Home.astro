@@ -24,7 +24,7 @@ const app = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: siteName,
-  operatingSystem: 'macOS',
+  operatingSystem: 'macOS 10.9+',
   applicationCategory: 'UtilitiesApplication',
   url: new URL(pagePath(locale), Astro.site).href,
   inLanguage: languageFor(locale).html,
@@ -62,7 +62,8 @@ const app = {
               <a class="primary-link" href={appStoreUrl}>{t.download}</a>
               <a class="text-link" href={pagePath(locale, 'faq') + '#setup'}>{t.guide}</a>
             </div>
-            <p class="docklock-note">{t.docklock}</p>
+            <p class="hero-note"><RichText text={t.compatibility} locale={locale} /></p>
+            <p class="hero-note">{t.docklock}</p>
           </div>
           <a class="hero-image" href={heroLarge} aria-label={t.openMap}>
             <img src={heroSmall} srcset={`${heroSmall} 800w, ${heroLarge} 1440w`} sizes="(max-width: 49rem) 94vw, (max-width: 80rem) 55vw, 44rem" width="1440" height="1114" fetchpriority="high" alt={t.mapAlt} />
@@ -93,6 +94,7 @@ const app = {
           <h2 id="development-title">{t.development}</h2>
           <div>
             <p><RichText text={t.engine} locale={locale} /></p>
+            <p>{t.build}</p>
             <p><RichText text={t.ai} locale={locale} /></p>
           </div>
         </section>
